@@ -56,7 +56,7 @@ echo $$ > "$PIDFILE"
 # Only timestamped snapshots are eligible as --link-dest references.
 # In-progress copies use a hidden temporary directory and are never reused.
 last=
-for candidate in "$series"/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]; do
+for candidate in "$series"/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]; do
 	[ -d "$candidate" ] && last=$candidate
 done
 
@@ -98,7 +98,7 @@ if [ -z "$dryrun" ]; then
 
 	# Keep one month of completed snapshots.
 	cutoff=$(date --date 'month ago' +%Y%m%d%H%M) || exit 1
-	for old in "$series"/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]; do
+	for old in "$series"/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]; do
 		[ -d "$old" ] || continue
 		[ "$(basename "$old")" -lt "$cutoff" ] || continue
 		if [ -n "$verbose" ]; then
